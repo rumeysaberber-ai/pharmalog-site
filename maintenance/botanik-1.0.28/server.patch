@@ -1,0 +1,160 @@
+--- a/server.js
++++ b/server.js
+@@ -1973,12 +1973,14 @@
+     return Array.from(salesById.values());
+ };
+ 
++const pharmacySaleDayFormatter = new Intl.DateTimeFormat('en-CA', {
++    timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'
++});
+ const getSaleDateKey = (saleDate) => {
+     const date = saleDate ? new Date(saleDate) : new Date();
+     const safeDate = Number.isNaN(date.getTime()) ? new Date() : date;
+-    const year = safeDate.getFullYear();
+-    const month = String(safeDate.getMonth() + 1).padStart(2, '0');
+-    const day = String(safeDate.getDate()).padStart(2, '0');
++    const parts = Object.fromEntries(pharmacySaleDayFormatter.formatToParts(safeDate).map(part => [part.type, part.value]));
++    const { year, month, day } = parts;
+     return `${year}-${month}-${day}`;
+ };
+ 
+@@ -2044,6 +2046,53 @@
+     });
+ };
+ 
++// Ignore volatile receipt/line IDs when comparing a repeated daily import.
++// Aggregate quantities so SQL row ordering or split lines cannot create duplicates.
++const getAutomationProductsKey = (products) => {
++    const quantities = new Map();
++    for (const product of Array.isArray(products) ? products : []) {
++        const name = normalizeNameKey(product.productName || product.name);
++        // Botanik productId is stable; product.id is only the receipt line ID.
++        const identity = String(product.productId || product.barcode || '').trim() || name;
++        const price = Number(product.price) || 0;
++        const key = JSON.stringify([identity, price]);
++        quantities.set(key, (quantities.get(key) || 0) + (Number(product.quantity) || 1));
++    }
++    return JSON.stringify(Array.from(quantities).sort(([a], [b]) => a.localeCompare(b)));
++};
++
++const isAutomationSourceVisit = (visit, sourceName) => (
++    visit?.integrationMeta?.sourceType === 'pharmacy_automation'
++    && visit.integrationMeta.sourceName === sourceName
++);
++
++const findUnchangedAutomationVisit = (visits, sale, sourceName) => {
++    const productsKey = getAutomationProductsKey(sale.products);
++    // An empty payload must never cause a real sale to be skipped by day alone.
++    if (!Array.isArray(sale.products) || !sale.products.length) return undefined;
++    return visits.find(visit => (
++        isAutomationSourceVisit(visit, sourceName)
++        && visit.date && sale.saleDate
++        && getSaleDateKey(visit.date) === getSaleDateKey(sale.saleDate)
++        && getAutomationProductsKey(visit.products) === productsKey
++    ));
++};
++
++// Manual and scheduled imports can arrive together. Read the patient state only
++// after the preceding import has committed, including its duplicate checks.
++let pharmacySalesImportQueue = Promise.resolve();
++const serializePharmacySalesImport = (handler) => async (req, res) => {
++    const previous = pharmacySalesImportQueue;
++    let release;
++    pharmacySalesImportQueue = new Promise(resolve => { release = resolve; });
++    await previous;
++    try {
++        return await handler(req, res);
++    } finally {
++        release();
++    }
++};
++
+ const buildPharmacySalesPreview = async ({ sales, sourceName, start, end, groupUserIds }) => {
+     const mergedSales = mergeSalesByPatientDay(sales, sourceName);
+     const existingPatients = await Patient.findAll({ where: { UserId: groupUserIds } });
+@@ -2062,6 +2111,7 @@
+     const existingMatches = new Map();
+     const productsToAdd = [];
+     let refreshedSales = 0;
++    let skippedSales = 0;
+ 
+     for (const sale of mergedSales) {
+         const phoneKey = normalizePhoneDigits(sale.phone);
+@@ -2085,7 +2135,14 @@
+         summary.saleCount += sale.sourceSaleCount || 1;
+         summary.productCount += sale.products.length;
+ 
+-        if (existing?.visits?.some(visit => visit?.integrationMeta?.externalSaleId === sale.externalSaleId)) {
++        const unchangedVisit = findUnchangedAutomationVisit(existing?.visits || [], sale, sourceName);
++        if (unchangedVisit) {
++            skippedSales += 1;
++            if (unchangedVisit.integrationMeta.externalSaleId) {
++                incomingSaleIds.add(String(unchangedVisit.integrationMeta.externalSaleId));
++            }
++        } else if (existing?.visits?.some(visit => isAutomationSourceVisit(visit, sourceName)
++            && visit.integrationMeta.externalSaleId === sale.externalSaleId)) {
+             refreshedSales += 1;
+         }
+ 
+@@ -2134,6 +2191,7 @@
+             newPatientCount: newPatients.size,
+             existingPatientCount: existingMatches.size,
+             refreshedSales,
++            skippedSales,
+             removedSales
+         },
+         newPatients: Array.from(newPatients.values()),
+@@ -2199,7 +2257,7 @@
+ 
+ // PHARMACY AUTOMATION SALES IMPORT
+ // Generic endpoint for Botanik now and other pharmacy programs later.
+-app.post('/api/integrations/pharmacy-sales/import', authenticateImportToken, async (req, res) => {
++app.post('/api/integrations/pharmacy-sales/import', authenticateImportToken, serializePharmacySalesImport(async (req, res) => {
+     const sourceName = String(req.body?.sourceName || 'Botanik').trim() || 'Botanik';
+     const rawSales = Array.isArray(req.body?.sales) ? req.body.sales : [];
+     const sales = mergeSalesByPatientDay(rawSales, sourceName);
+@@ -2306,7 +2364,20 @@
+ 
+                 const patientData = patientRecord.patient_data || {};
+                 const visits = Array.isArray(patientData.visits) ? [...patientData.visits] : [];
+-                const existingVisitIndex = visits.findIndex(visit => visit?.integrationMeta?.externalSaleId === externalSaleId);
++                const unchangedVisit = findUnchangedAutomationVisit(visits, {
++                    saleDate: safeSaleDate.toISOString(), products
++                }, sourceName);
++                if (unchangedVisit) {
++                    // Keep the original ID in replaceRange cleanup too, otherwise
++                    // skipping a re-numbered sale would delete the saved visit.
++                    if (unchangedVisit.integrationMeta.externalSaleId) {
++                        incomingSaleIds.add(String(unchangedVisit.integrationMeta.externalSaleId));
++                    }
++                    results.skipped += 1;
++                    continue;
++                }
++                const existingVisitIndex = visits.findIndex(visit => isAutomationSourceVisit(visit, sourceName)
++                    && visit.integrationMeta.externalSaleId === externalSaleId);
+ 
+                 if (existingVisitIndex !== -1) {
+                     visits[existingVisitIndex] = {
+@@ -2346,13 +2417,6 @@
+                     results.refreshed += 1;
+                     continue;
+                 }
+-                const saleAlreadyImported = visits.some(visit => visit?.integrationMeta?.externalSaleId === externalSaleId);
+-
+-                if (saleAlreadyImported) {
+-                    results.skipped += 1;
+-                    continue;
+-                }
+-
+                 visits.unshift({
+                     id: crypto.randomUUID(),
+                     date: safeSaleDate.toISOString(),
+@@ -2435,7 +2499,7 @@
+         console.error("Pharmacy Sales Import Error:", error);
+         res.status(500).json({ error: "Eczane otomasyonu aktarımı tamamlanamadı." });
+     }
+-});
++}));
+ 
+ // Legacy Bulk Endpoint (Deprecated)
+ app.post('/api/data', authenticate, (req, res) => {

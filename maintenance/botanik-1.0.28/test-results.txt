@@ -1,0 +1,28 @@
+✔ first import creates one patient with one visit (929.867904ms)
+✔ same day and products with changed receipt/line IDs are skipped (38.710096ms)
+✔ identical receipt is a no-op without changing timestamps or visit ID (30.233206ms)
+✔ replaceRange retains skipped original visit when receipt ID changes (32.419955ms)
+✔ product ordering and numeric string values do not create duplicates (24.398893ms)
+✔ split lines with equal total product quantity are skipped (18.028242ms)
+✔ multiple receipts merged into one daily visit remain idempotent after renumbering (18.646404ms)
+✔ same products on a different day create a new visit (30.314346ms)
+✔ same Turkish calendar day is detected across the UTC midnight boundary (23.757536ms)
+✔ different Turkish calendar days are distinct even within the same UTC day (20.838374ms)
+✔ different products on the same day are not incorrectly skipped (21.867722ms)
+✔ quantity correction refreshes the same receipt without a second visit (22.381353ms)
+✔ price correction refreshes existing receipt (24.420044ms)
+✔ another patient buying the same products is imported normally (24.365473ms)
+✔ another automation source does not overwrite Botanik even if receipt IDs collide (24.005558ms)
+✔ manual visit is preserved even if its metadata contains the same externalSaleId (22.385265ms)
+✔ preview agrees with import: repeated content is skipped and original is not removed (23.712081ms)
+✔ concurrent scheduled/manual requests create exactly one patient and visit (46.889847ms)
+✔ empty rejected request releases the import queue (15.233068ms)
+✔ replaceRange still removes a deleted sale while retaining unchanged ones (23.743245ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1507.007271
