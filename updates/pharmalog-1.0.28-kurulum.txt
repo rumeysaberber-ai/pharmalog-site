@@ -1,34 +1,15 @@
-﻿PharmaLog 1.0.28 - EXE Guncelleme Kurulumu
+﻿PharmaLog 1.0.28 — Klasör Seçimli EXE Güncellemesi
 
-1. PharmaLog ana bilgisayarinda PharmaLog_Guncelleme_1.0.28.exe dosyasini indirin.
-2. Eczane verilerinizin mevcut yedegini alin ve acik islerinizi kaydedin.
-3. EXE dosyasini calistirip Guncellemeyi Kur dugmesine basin.
-4. Kurulum, mevcut PharmaLog Ana Bilgisayar kurulumunu bulur; verileri yedekleyip program dosyalarini yeniler ve PharmaLog'u yeniden acar.
-5. Kurulum bulunamadi uyarisi alirsaniz devam etmeyin; PharmaLog Ana Bilgisayar kurulu bilgisayarda calistirdiginizi kontrol edin.
+1. PharmaLog_Guncelleme_1.0.28_Klasor_Secimli.exe dosyasını ana bilgisayarda çalıştırın.
+2. Kurulum otomatik bulunamazsa “Klasör Seç...” düğmesine basın.
+3. server.js, package.json ve database.sqlite dosyalarının bulunduğu PharmaLog klasörünü seçin.
+   Klasörü bulmak için PharmaLog Ana Bilgisayar kısayoluna sağ tıklayıp “Dosya konumunu aç” seçeneğine bakabilirsiniz.
+4. Açık işlerinizi kaydedin. “Güncellemeyi Kur” düğmesine basıp seçilen yolu onaylayın.
+5. Kurucu sunucuyu durdurur, yerel yedek alır, programı günceller ve PharmaLog’u yeniden başlatır.
 
-Bu dosya mevcut kurulum icin guncellemedir; ilk kez kurulum paketi degildir.
-Windows icin hazirlanmistir. Linux ortaminda dosya butunlugu ve gomulu paket dogrulandi; Windows kurulumu bu ortamda calistirilmadi.
+Bu dosya mevcut PharmaLog ana bilgisayar kurulumu için güncellemedir.
+Danışan veritabanı, uploads, SQL ayarları ve ortam dosyaları korunur.
+Yedek, seçilen kurulum klasöründe update_backup_1.0.28_... adıyla tutulur.
+Sunucu durdurulamazsa “PharmaLog Sunucuyu Durdur” kısayolunu çalıştırıp yeniden deneyin.
 
-ZIP ile elle guncelleme yapmak isterseniz:
-
-PharmaLog 1.0.28 - Botanik tekrar aktarim duzeltmesi
-
-Duzeltme:
-- Ayni danisan, Turkiye takvim gunu ve ayni urun/adet/fiyat icerigi tekrar aktarildiginda yeni ziyaret eklenmez.
-- Satis fisinin veya urun satirinin kimligi degisse de ayni icerik atlanir.
-- Manuel aktarim ile otomatik aktarim ayni anda gelirse sirayla islenir.
-- Degisen adet/fiyat, ayni satis kimliginin mevcut ziyaretinde yenilenebilir.
-
-ANA BILGISAYARDA KURULUM (terminalde degil):
-1. PharmaLog Sunucuyu Durdur kisayolunu calistirin.
-2. Mevcut PharmaLog klasorunun, ozellikle database.sqlite ve uploads klasorunun yedegini alin.
-3. Bu ZIP dosyasini ayri bir klasore cikarin. Icindeki dosya ve klasorleri mevcut PharmaLog kurulum klasorune kopyalayin; ayni adli program dosyalarini degistirin.
-4. PharmaLog Ana Bilgisayar kisayoluyla yeniden baslatin.
-5. Ayni gunu iki kez aktarin: ikinci aktarim yeni ziyaret eklememelidir.
-
-Bu paket database.sqlite, uploads, oturum veya SQL ayarlarinizi icermez.
-Mevcut database.sqlite, uploads, node_modules ve botanik_yardimci_ayar.json dosyalarini silmeyin.
-Yeni bagimlilik veya veritabani semasi degisikligi yoktur.
-
-Dogrulama: Ayri SQLite test veritabaniyla 20 HTTP entegrasyon testi gecti.
-Canli eczane veritabanina baglanilmadi; kurulum kullanicinin ana bilgisayarinda yapilmalidir.
+ZIP ile elle kurulum alternatifi için ZIP içindeki GUNCELLEME_NOTU.txt dosyasını okuyun.

@@ -1,0 +1,6 @@
+=== RUN   TestEmbeddedPayloadVersionAndIntegrity
+--- PASS: TestEmbeddedPayloadVersionAndIntegrity (0.02s)
+=== RUN   TestExtractionFailureDoesNotReturnPartialBundle
+--- PASS: TestExtractionFailureDoesNotReturnPartialBundle (0.00s)
+PASS
+ok  	pharmalog/updater	0.030s

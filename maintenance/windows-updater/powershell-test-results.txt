@@ -1,0 +1,31 @@
+PASS: Empty path is rejected
+PASS: Empty folder is rejected
+PASS: Terminal without local database is rejected
+PASS: Different username, custom directory and Turkish characters are accepted
+PASS: Program file selection resolves its installation directory
+PASS: Quoted pasted path is accepted
+PASS: Database backup matches original bytes
+PASS: SQLite WAL is backed up
+PASS: Uploads are backed up
+PASS: Botanik settings are backed up
+PASS: Incomplete package is rejected
+PASS: Incomplete package writes nothing
+PASS: Server is updated
+PASS: Application version is updated
+PASS: Patient database is preserved even if package contains a database
+PASS: SQL settings are preserved
+PASS: Patient uploads are preserved
+PASS: Rollback restores original server
+PASS: Rollback restores original version
+PASS: Rollback removes a program file absent before the update
+PASS: Program rollback does not overwrite patient database
+PASS: Partial write failure is reported
+PASS: Partial write failure automatically rolls server back
+PASS: Failed installation preserves patient database
+PASS: Matching backend code is updated for older installations
+PASS: Matching frontend is installed
+PASS: Environment configuration is preserved
+PASS: Rollback restores matching backend code
+PASS: Rollback removes frontend file absent before update
+PASS: Full package update and rollback preserve patient database
+All 30 installer checks passed.

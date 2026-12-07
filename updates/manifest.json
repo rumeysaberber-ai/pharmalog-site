@@ -6,9 +6,9 @@
     "Satış fişi veya ürün satırı kimliği değişse de aynı içerik atlanır.",
     "Eşzamanlı manuel ve otomatik aktarımlar sırayla işlenir.",
     "Danışan verileri, database.sqlite, uploads ve Botanik SQL ayarları korunur.",
-    "EXE güncelleme dosyasını ana bilgisayarda çalıştırarak kurabilirsiniz; ZIP paketi de kullanılabilir."
+    "EXE kurucusu kurulumu otomatik arar; bulunamazsa Klasör Seç düğmesiyle PharmaLog klasörünü gösterebilirsiniz."
   ],
-  "installerUrl": "https://www.pharmalog.com.tr/updates/PharmaLog_Guncelleme_1.0.28.exe",
+  "installerUrl": "https://www.pharmalog.com.tr/updates/PharmaLog_Guncelleme_1.0.28_Klasor_Secimli.exe",
   "packageUrl": "https://www.pharmalog.com.tr/updates/pharmalog-1.0.28.zip",
   "mandatory": false
 }
