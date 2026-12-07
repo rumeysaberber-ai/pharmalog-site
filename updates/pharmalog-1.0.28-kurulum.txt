@@ -1,4 +1,17 @@
-﻿PharmaLog 1.0.28 - Botanik tekrar aktarim duzeltmesi
+﻿PharmaLog 1.0.28 - EXE Guncelleme Kurulumu
+
+1. PharmaLog ana bilgisayarinda PharmaLog_Guncelleme_1.0.28.exe dosyasini indirin.
+2. Eczane verilerinizin mevcut yedegini alin ve acik islerinizi kaydedin.
+3. EXE dosyasini calistirip Guncellemeyi Kur dugmesine basin.
+4. Kurulum, mevcut PharmaLog Ana Bilgisayar kurulumunu bulur; verileri yedekleyip program dosyalarini yeniler ve PharmaLog'u yeniden acar.
+5. Kurulum bulunamadi uyarisi alirsaniz devam etmeyin; PharmaLog Ana Bilgisayar kurulu bilgisayarda calistirdiginizi kontrol edin.
+
+Bu dosya mevcut kurulum icin guncellemedir; ilk kez kurulum paketi degildir.
+Windows icin hazirlanmistir. Linux ortaminda dosya butunlugu ve gomulu paket dogrulandi; Windows kurulumu bu ortamda calistirilmadi.
+
+ZIP ile elle guncelleme yapmak isterseniz:
+
+PharmaLog 1.0.28 - Botanik tekrar aktarim duzeltmesi
 
 Duzeltme:
 - Ayni danisan, Turkiye takvim gunu ve ayni urun/adet/fiyat icerigi tekrar aktarildiginda yeni ziyaret eklenmez.
