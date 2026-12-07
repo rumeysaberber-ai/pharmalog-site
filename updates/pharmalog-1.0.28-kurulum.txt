@@ -1,0 +1,21 @@
+﻿PharmaLog 1.0.28 - Botanik tekrar aktarim duzeltmesi
+
+Duzeltme:
+- Ayni danisan, Turkiye takvim gunu ve ayni urun/adet/fiyat icerigi tekrar aktarildiginda yeni ziyaret eklenmez.
+- Satis fisinin veya urun satirinin kimligi degisse de ayni icerik atlanir.
+- Manuel aktarim ile otomatik aktarim ayni anda gelirse sirayla islenir.
+- Degisen adet/fiyat, ayni satis kimliginin mevcut ziyaretinde yenilenebilir.
+
+ANA BILGISAYARDA KURULUM (terminalde degil):
+1. PharmaLog Sunucuyu Durdur kisayolunu calistirin.
+2. Mevcut PharmaLog klasorunun, ozellikle database.sqlite ve uploads klasorunun yedegini alin.
+3. Bu ZIP dosyasini ayri bir klasore cikarin. Icindeki dosya ve klasorleri mevcut PharmaLog kurulum klasorune kopyalayin; ayni adli program dosyalarini degistirin.
+4. PharmaLog Ana Bilgisayar kisayoluyla yeniden baslatin.
+5. Ayni gunu iki kez aktarin: ikinci aktarim yeni ziyaret eklememelidir.
+
+Bu paket database.sqlite, uploads, oturum veya SQL ayarlarinizi icermez.
+Mevcut database.sqlite, uploads, node_modules ve botanik_yardimci_ayar.json dosyalarini silmeyin.
+Yeni bagimlilik veya veritabani semasi degisikligi yoktur.
+
+Dogrulama: Ayri SQLite test veritabaniyla 20 HTTP entegrasyon testi gecti.
+Canli eczane veritabanina baglanilmadi; kurulum kullanicinin ana bilgisayarinda yapilmalidir.

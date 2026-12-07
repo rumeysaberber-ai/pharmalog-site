@@ -1,13 +1,14 @@
-﻿{
-    "version":  "1.0.27",
-    "title":  "PharmaLog 1.0.27 Botanik Modülü Düzeltmesi",
-    "notes":  [
-                  "Botanik Satış Aktarımı modülünün personel hesabında görünmemesi düzeltildi.",
-                  "Botanik satış önizleme ve aktarım ekranı tüm giriş yapmış eczane kullanıcılarına yeniden açıldı.",
-                  "Ana bilgisayar IP adresi değiştiğinde terminalin otomatik bulma özelliği korunur.",
-                  "Danışan verileri, database.sqlite, uploads ve Botanik SQL ayarları korunur."
-              ],
-    "installerUrl":  "https://www.pharmalog.com.tr/updates/PharmaLog_Guncelleme_1.0.27.exe",
-    "packageUrl":  "https://www.pharmalog.com.tr/updates/pharmalog-1.0.27.zip",
-    "mandatory":  false
+{
+  "version": "1.0.28",
+  "title": "PharmaLog 1.0.28 Botanik Tekrar Aktarım Düzeltmesi",
+  "notes": [
+    "Aynı danışan, gün ve ürün/adet/fiyat içeriği tekrar aktarıldığında yeni ziyaret eklenmez.",
+    "Satış fişi veya ürün satırı kimliği değişse de aynı içerik atlanır.",
+    "Eşzamanlı manuel ve otomatik aktarımlar sırayla işlenir.",
+    "Danışan verileri, database.sqlite, uploads ve Botanik SQL ayarları korunur.",
+    "ZIP paketinin manuel kurulum adımları GUNCELLEME_NOTU.txt dosyasındadır."
+  ],
+  "installerUrl": "https://www.pharmalog.com.tr/updates/pharmalog-1.0.28.zip",
+  "packageUrl": "https://www.pharmalog.com.tr/updates/pharmalog-1.0.28.zip",
+  "mandatory": false
 }

@@ -10,7 +10,7 @@
 
 SHA256: `4052b18fcd2921a95a154d83ff5f6e5de8c0abe01eab189d0cea1b711a1fc33c`
 
-Mevcut `updates/manifest.json` degistirilmedi; bu dal otomatik guncellemeyi yayinlamaz. Kurulum talimati paketin `GUNCELLEME_NOTU.txt` dosyasindadir.
+Kullanici talebiyle site indirme baglantisi ve `updates/manifest.json` 1.0.28 surumune guncellendi. Bu surum ZIP olarak sunulur; installerUrl de ZIP paketine yonelir. Kurulum talimati paketin `GUNCELLEME_NOTU.txt` dosyasinda ve `updates/pharmalog-1.0.28-kurulum.txt` adresindedir.
 
 ## Dogrulama
 
